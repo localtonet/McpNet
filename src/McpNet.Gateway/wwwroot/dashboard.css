@@ -419,7 +419,7 @@ input:checked + .toggle-slider:before { transform: translateX(16px); }
   table { min-width: 480px; }
   /* metrics: 2 per row */
   .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  /* modal — bottom sheet; !important overrides inline style="" attributes */
+  /* modal - bottom sheet; !important overrides inline style="" attributes */
   .modal-backdrop { padding: 0 !important; align-items: flex-end !important; }
   .modal { border-radius: 18px 18px 0 0 !important; max-height: 92dvh !important; max-width: 100% !important; width: 100% !important; min-width: 0 !important; }
   .modal-head { padding: 14px 16px 12px !important; gap: 12px !important; }

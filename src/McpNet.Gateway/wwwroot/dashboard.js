@@ -280,7 +280,7 @@ function switchTab(name, btn) {
   const meta = PAGE_META[name] || ['', ''];
   document.getElementById('pageTitle').textContent = meta[0];
   document.getElementById('pageSub').textContent = meta[1];
-  document.title = meta[0] + ' — McpNet Gateway';
+  document.title = meta[0] + ' - McpNet Gateway';
   if (!_suppressHistory && window.location.hash !== '#' + name) {
     history.pushState({ tab: name }, '', '#' + name);
   }
@@ -819,19 +819,27 @@ async function installFromCatalog(i) {
   }
 
   // For servers that require API keys or other secrets, prompt for env vars
-  if (isStdio && c.requiresEnv && c.requiresEnv.length > 0) {
+  if (c.requiresEnv && c.requiresEnv.length > 0) {
     try {
       envVars = await envVarDialog(c.requiresEnv);
     } catch { return; } // user cancelled
   }
 
+  // Remote (HTTP/SSE) servers don't have their own process env - the collected
+  // value(s) are sent as the Authorization bearer token instead.
+  const bearerToken = !isStdio ? (Object.values(envVars)[0] || null) : null;
+
   const cmd = isStdio ? [c.command].concat(finalArgs).join(' ') : (c.url || '');
-  const envNote = Object.keys(envVars).length > 0
-    ? `\n\nEnvironment variables will be set: ${Object.keys(envVars).join(', ')}`
-    : (c.requiresEnv && c.requiresEnv.length > 0 ? `\n\n⚠️ No API keys provided - server may fail to start.` : '');
+  const envNote = isStdio
+    ? (Object.keys(envVars).length > 0
+        ? `\n\nEnvironment variables will be set: ${Object.keys(envVars).join(', ')}`
+        : (c.requiresEnv && c.requiresEnv.length > 0 ? `\n\n⚠️ No API keys provided - server may fail to start.` : ''))
+    : (bearerToken
+        ? `\n\nAn API key will be sent as the bearer token.`
+        : (c.requiresEnv && c.requiresEnv.length > 0 ? `\n\n⚠️ No API key provided - server may reject requests.` : ''));
   const message = isStdio
     ? `This will register "${c.title}" and run a local process:\n\n${cmd}${envNote}\n\nOnly install commands you trust. Requires Node/npx on the host.`
-    : `This will register "${c.title}" and connect to:\n\n${cmd}`;
+    : `This will register "${c.title}" and connect to:\n\n${cmd}${envNote}`;
 
   if (!(await confirmDialog({ title: 'Install ' + (c.title || c.name), message, okText: 'Install', danger: isStdio }))) return;
 
@@ -839,10 +847,10 @@ async function installFromCatalog(i) {
     name: c.name,
     transportType: c.transport,
     url:           !isStdio ? c.url : null,
-    bearerToken:   null,
+    bearerToken:   bearerToken,
     stdioCommand:  isStdio ? c.command : null,
     stdioArgs:     isStdio ? finalArgs : [],
-    stdioEnvVars:  Object.keys(envVars).length > 0 ? envVars : undefined
+    stdioEnvVars:  isStdio && Object.keys(envVars).length > 0 ? envVars : undefined
   };
   const result = await api('POST', '/servers', body);
   if (result) {

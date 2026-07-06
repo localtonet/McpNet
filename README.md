@@ -10,7 +10,7 @@
 # McpNet Gateway
 
 > **A high-performance, enterprise-ready Model Context Protocol (MCP) gateway for .NET 8.**  
-> Aggregate any number of upstream MCP servers behind a single authenticated endpoint — with a web dashboard, management CLI, per-client access control, rate limiting, audit logging, and optional OpenTelemetry observability.
+> Aggregate any number of upstream MCP servers behind a single authenticated endpoint - with a web dashboard, management CLI, per-client access control, rate limiting, audit logging, and optional OpenTelemetry observability.
 
 ---
 
@@ -35,7 +35,7 @@
 14. [MCP Catalog](#mcp-catalog)
 15. [Web Dashboard](#web-dashboard)
 16. [Management REST API](#management-rest-api)
-17. [Management CLI — `mcpnet`](#management-cli--mcpnet)
+17. [Management CLI - `mcpnet`](#management-cli--mcpnet)
 18. [Meta-Tools (gateway self-management via MCP)](#meta-tools-gateway-self-management-via-mcp)
 19. [Secrets at Rest](#secrets-at-rest)
 20. [Persistence Backends](#persistence-backends)
@@ -74,11 +74,11 @@ AI Agent (MCP client)
 
 **Key properties:**
 
-- **Single MCP endpoint** at `/mcp` — all upstream tools namespaced as `serverName__toolName`
-- **Parallel refresh** — each upstream is probed concurrently; a slow or unresponsive server never blocks others
-- **Incremental cache** — tools from fast servers appear in the catalogue immediately, without waiting for slow ones
-- **Zero-dependency default** — JSON file persistence, no database required
-- **Enterprise-ready** — token-authenticated clients, per-client ACL, per-server rate limits, full audit trail
+- **Single MCP endpoint** at `/mcp` - all upstream tools namespaced as `serverName__toolName`
+- **Parallel refresh** - each upstream is probed concurrently; a slow or unresponsive server never blocks others
+- **Incremental cache** - tools from fast servers appear in the catalogue immediately, without waiting for slow ones
+- **Zero-dependency default** - JSON file persistence, no database required
+- **Enterprise-ready** - token-authenticated clients, per-client ACL, per-server rate limits, full audit trail
 
 ---
 
@@ -93,7 +93,7 @@ src/
 ├── McpNet.Transport.Http        Streamable-HTTP & SSE upstream client
 ├── McpNet.Transport.Stdio       Stdio (child-process) upstream client
 ├── McpNet.Dashboard             Web dashboard + REST management API (embedded resources)
-├── McpNet.Host                  Composition root — entry point
+├── McpNet.Host                  Composition root - entry point
 └── McpNet.Cli                   `mcpnet` management CLI
 ```
 
@@ -108,10 +108,10 @@ src/
 | `McpNet.Gateway.Persistence` | EF Core `DbContext` + repositories for SQLite and PostgreSQL |
 | `McpNet.Transport.AspNetCore` | Maps `/mcp` using ASP.NET Core minimal APIs |
 | `McpNet.Transport.Http` | HTTP upstream client for StreamableHTTP and SSE transport |
-| `McpNet.Transport.Stdio` | Stdio upstream client — spawns child processes (`npx`, `uvx`, executables) |
+| `McpNet.Transport.Stdio` | Stdio upstream client - spawns child processes (`npx`, `uvx`, executables) |
 | `McpNet.Dashboard` | Embedded web dashboard (`dashboard.html`, `dashboard.js`) + REST API endpoints |
-| `McpNet.Host` | `Program.cs` — wires all services, starts Kestrel |
-| `McpNet.Cli` | .NET global tool — `mcpnet` CLI for scripted management |
+| `McpNet.Host` | `Program.cs` - wires all services, starts Kestrel |
+| `McpNet.Cli` | .NET global tool - `mcpnet` CLI for scripted management |
 
 ---
 
@@ -136,7 +136,7 @@ Gateway starts on **port 5050**. Open **http://localhost:5050/dashboard** to acc
 ### Docker (recommended)
 
 ```bash
-# Default — JSON file persistence, no database
+# Default - JSON file persistence, no database
 docker compose up -d
 
 # With PostgreSQL
@@ -152,7 +152,7 @@ http://localhost:5050/mcp
 Authorization: Bearer <client-bearer-token>
 ```
 
-In **Dev mode** (default) the `Authorization` header is optional — all requests are allowed. In **Enterprise mode** a valid client bearer token is required.
+In **Dev mode** (default) the `Authorization` header is optional - all requests are allowed. In **Enterprise mode** a valid client bearer token is required.
 
 ---
 
@@ -289,7 +289,7 @@ When the gateway starts and periodically (every 60 s via `ToolRefreshBackgroundS
 
 ### Parallel refresh with incremental cache
 
-Each upstream server is refreshed **concurrently** (`Task.WhenAll`). When a server responds, its tools are written to the live cache **immediately** — without waiting for other servers to finish. This means:
+Each upstream server is refreshed **concurrently** (`Task.WhenAll`). When a server responds, its tools are written to the live cache **immediately** - without waiting for other servers to finish. This means:
 
 - Fast HTTP servers (typically 1–3 s) are available right away.
 - A slow or unresponsive stdio server (e.g. 120 s npx download timeout) does not block fast servers.
@@ -306,9 +306,9 @@ Any tool can be disabled without removing the upstream server. Disabled tools ar
 Tool groups let you bundle related tools and assign them to clients as a unit.
 
 ```
-POST /api/groups          — create group
-POST /api/groups/{id}/tools — add tool to group
-DELETE /api/groups/{id}/tools/{toolName} — remove tool from group
+POST /api/groups          - create group
+POST /api/groups/{id}/tools - add tool to group
+DELETE /api/groups/{id}/tools/{toolName} - remove tool from group
 ```
 
 A client assigned a group only sees (and can call) tools in that group. Groups can be managed from the dashboard **Tool Groups** tab or via the CLI.
@@ -438,7 +438,7 @@ The dashboard polls `/api/tools/status` every **60 seconds** in the background a
 
 ### Incremental tool loading
 
-When a manual **Refresh Tools** is triggered, the dashboard polls for status every 2 s and loads tools incrementally as fast servers respond — the tool list updates in real-time without waiting for slow servers.
+When a manual **Refresh Tools** is triggered, the dashboard polls for status every 2 s and loads tools incrementally as fast servers respond - the tool list updates in real-time without waiting for slow servers.
 
 ---
 
@@ -512,7 +512,7 @@ All endpoints are under `/api` and require `X-Admin-Token: <token>` in Enterpris
 
 ---
 
-## Management CLI — `mcpnet`
+## Management CLI - `mcpnet`
 
 Install as a .NET global tool:
 
@@ -528,7 +528,7 @@ dotnet run --project src/McpNet.Cli -- <command>
 
 ### First-time setup
 
-Save your gateway URL and admin token once — no need to pass flags on every command:
+Save your gateway URL and admin token once - no need to pass flags on every command:
 
 ```bash
 mcpnet configure --url http://localhost:5050 --token 111111111111111111
@@ -630,7 +630,7 @@ Encrypted values are stored with an `enc:` prefix:
 }
 ```
 
-Plaintext values (from existing files before encryption was enabled) are **automatically detected** (no `enc:` prefix) and loaded as-is — no manual migration needed. The value is re-encrypted the next time that record is saved.
+Plaintext values (from existing files before encryption was enabled) are **automatically detected** (no `enc:` prefix) and loaded as-is - no manual migration needed. The value is re-encrypted the next time that record is saved.
 
 ### Key management
 
@@ -669,13 +669,13 @@ Disabled by default. Enable in `appsettings.json`:
 ```
 
 **Traces:**
-- `mcp.tool.call` — span per tool call (source: `McpNet.Gateway`)
+- `mcp.tool.call` - span per tool call (source: `McpNet.Gateway`)
 - Tags: `mcp.tool.name`, `mcp.server.name`
 - ASP.NET Core + HttpClient instrumentation included
 
 **Metrics:**
-- `mcpnet.tool_calls` — counter, tagged by `tool` and `server`
-- `mcpnet.tool_call.duration` — histogram (milliseconds)
+- `mcpnet.tool_calls` - counter, tagged by `tool` and `server`
+- `mcpnet.tool_call.duration` - histogram (milliseconds)
 
 If `OtlpEndpoint` is set, uses the OTLP gRPC exporter. Otherwise uses the console exporter (useful for local debugging).
 
@@ -690,7 +690,7 @@ The gateway maintains lightweight MCP sessions (`Mcp-Session-Id` header) with a 
 ## Docker
 
 ```bash
-# Default — JSON persistence, port 5050
+# Default - JSON persistence, port 5050
 docker compose up -d
 
 # PostgreSQL persistence
@@ -765,8 +765,8 @@ Test coverage includes:
 
 | Area | Status | Recommendation |
 |---|---|---|
-| `ClientSecret` (OAuth) | **Encrypted** — `enc:` prefix in `servers.json` | Back up `mcp-data/dp-keys/`; see [Secrets at Rest](#secrets-at-rest) |
-| `BearerToken` (servers & clients) | **Encrypted** — `enc:` prefix in JSON files | Same as above |
+| `ClientSecret` (OAuth) | **Encrypted** - `enc:` prefix in `servers.json` | Back up `mcp-data/dp-keys/`; see [Secrets at Rest](#secrets-at-rest) |
+| `BearerToken` (servers & clients) | **Encrypted** - `enc:` prefix in JSON files | Same as above |
 | Admin token | Env var `MCPGATEWAY_ADMIN_TOKEN` takes precedence | Always set this in production; do not use the default |
 | Dev mode | No authentication | Never expose Dev mode to the internet |
 | Client bearer tokens | 32-byte cryptographically random (URL-safe Base64) | Rotate via `POST /api/clients/{id}/regenerate` or `mcpnet client regenerate <name>` |
@@ -777,12 +777,12 @@ Test coverage includes:
 
 ## Built With
 
-- [.NET 8](https://dotnet.microsoft.com/) — runtime and framework
-- [ASP.NET Core](https://learn.microsoft.com/aspnet/core) — HTTP server and minimal APIs
-- [System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) — all serialisation (no Newtonsoft)
-- [Entity Framework Core](https://learn.microsoft.com/ef/core/) — optional SQLite / PostgreSQL persistence
-- [OpenTelemetry .NET](https://opentelemetry.io/docs/languages/net/) — observability (opt-in)
-- [Model Context Protocol](https://modelcontextprotocol.io/) — AI tool-call protocol
+- [.NET 8](https://dotnet.microsoft.com/) - runtime and framework
+- [ASP.NET Core](https://learn.microsoft.com/aspnet/core) - HTTP server and minimal APIs
+- [System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) - all serialisation (no Newtonsoft)
+- [Entity Framework Core](https://learn.microsoft.com/ef/core/) - optional SQLite / PostgreSQL persistence
+- [OpenTelemetry .NET](https://opentelemetry.io/docs/languages/net/) - observability (opt-in)
+- [Model Context Protocol](https://modelcontextprotocol.io/) - AI tool-call protocol
 
 ---
 
@@ -845,7 +845,7 @@ Behavior:
 
 ---
 
-## Meta-tools (gateway self-management) — _off by default_
+## Meta-tools (gateway self-management) - _off by default_
 
 When `EnableMetaTools: true`, the gateway exposes its own management surface as MCP tools prefixed `mcpnet__`, so an MCP client can administer the gateway:
 
@@ -855,7 +855,7 @@ Disabled by default to keep the default deployment minimal and safe.
 
 ---
 
-## OpenTelemetry — _off by default_
+## OpenTelemetry - _off by default_
 
 Set `Telemetry:Enabled: true` to emit traces and metrics:
 - Traces: `mcp.tool.call` spans (source `McpNet.Gateway`), plus ASP.NET Core & HttpClient instrumentation.

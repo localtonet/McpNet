@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# McpNet Gateway — multi-stage container image
+# McpNet Gateway - multi-stage container image
 # Build:  docker build -t mcpnet-gateway .
 # Run:    docker run -p 5050:5050 mcpnet-gateway
 # ─────────────────────────────────────────────────────────────────────────────

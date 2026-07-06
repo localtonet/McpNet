@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# McpNet Gateway — docker-compose
+# McpNet Gateway - docker-compose
 #
 #   Default (zero-DB, JSON file persistence):
 #       docker compose up -d
