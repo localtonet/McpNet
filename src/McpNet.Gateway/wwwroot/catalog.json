@@ -34,6 +34,16 @@
       "homepage": "https://huggingface.co",
       "verified": true
     },
+    {
+      "name": "healthvietnam",
+      "title": "Health Vietnam",
+      "description": "Search evidence-based medical articles across 8 languages, run 37 clinical calculators, and query 12,200+ Vietnam facilities.",
+      "category": "Knowledge",
+      "transport": "StreamableHttp",
+      "url": "https://healthvietnam.com/mcp",
+      "homepage": "https://healthvietnam.com",
+      "verified": false
+    },
 
 
     {
